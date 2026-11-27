@@ -29,6 +29,8 @@ DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,spacexsi.com
 DOMAIN,accounts.spacex.ai
 DOMAIN,auth.grokipedia.com
+DOMAIN-SUFFIX,grok.me
+DOMAIN-SUFFIX,pages.grok.bot
 
 # X and related media
 DOMAIN-SUFFIX,x.com
