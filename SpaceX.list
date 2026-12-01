@@ -6,9 +6,9 @@
 # managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
 # format: Shadowrocket RULE-SET / Mihomo classical text
 # update-policy: Review daily using the sources below. Prefer first-party evidence. Keep verified rules when evidence is inconclusive. Preserve order and non-domain rules. Commit only when domain rules change.
-# source: https://cursor.com/help/troubleshooting/network
-# source: https://cursor.com/help/troubleshooting/sign-in-domains
-# source: https://docs.x.ai/grok/overview
+# source: https://docs.grok.com/build/agents-window/help/troubleshooting/network
+# source: https://docs.grok.com/x-subscription/sign-in-domains
+# source: https://docs.grok.com/grok/overview
 # source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitter/Twitter.list
 
 # Cursor

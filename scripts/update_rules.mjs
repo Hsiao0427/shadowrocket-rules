@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const fileNames = ['SpaceX.list', 'PlayStation.list'];
 const domainPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/;
 const officialHosts = {
-  'SpaceX.list': ['cursor.com', 'prod.cursor.com', 'docs.x.ai', 'help.x.com', 'developer.x.com'],
+  'SpaceX.list': ['cursor.com', 'prod.cursor.com', 'docs.x.ai', 'docs.grok.com', 'help.x.com', 'developer.x.com'],
   'PlayStation.list': ['www.playstation.com', 'status.playstation.com', 'www.sie.com', 'sie.com'],
 };
 const communityHosts = ['github.com', 'raw.githubusercontent.com', 'www.netify.ai', 'www.peeringdb.org', 'bgp.he.net'];
