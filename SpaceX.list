@@ -21,6 +21,7 @@ DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
 DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
 DOMAIN,agent-stores.s3.amazonaws.com
 DOMAIN,cursor.blob.core.windows.net
+DOMAIN,cloud-agent-artifacts.s3.us-east-1.amazonaws.com
 
 # Grok and shared sign-in
 DOMAIN-SUFFIX,grok.com
@@ -28,7 +29,7 @@ DOMAIN-SUFFIX,grokusercontent.com
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,spacexsi.com
 DOMAIN,accounts.spacex.ai
-DOMAIN,auth.grokipedia.com
+DOMAIN-SUFFIX,grokipedia.com
 DOMAIN-SUFFIX,grok.me
 DOMAIN-SUFFIX,pages.grok.bot
 DOMAIN-SUFFIX,grokbot.com
