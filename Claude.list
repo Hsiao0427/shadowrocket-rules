@@ -1,0 +1,36 @@
+# schema-version: 1
+# ruleset-id: claude
+# services: ["Claude (claude.ai)","Claude Console and Claude API","Claude Code","Claude Desktop and Cowork","Claude in Chrome","Claude Academy","Anthropic website"]
+# scope: First-party Anthropic domains so that all Claude and Anthropic services use one route: the Anthropic website and Claude API, Claude web, desktop, mobile and Console on claude.ai and claude.com, Claude Code, Claude user-generated content and MCP App hosts, and Anthropic-owned short-link, developer blog and Academy domains. Preserve the Anthropic ASN rule during domain-only updates.
+# excludes: Third-party telemetry, analytics and browser-check hosts such as Datadog, Sentry, Statsig, hCaptcha and Cloudflare challenges, shared third-party CDNs such as BunnyCDN, Anthropic internal and employee-only domains, Anthropic-registered domains with no public DNS records, and open-source project domains such as the Model Context Protocol.
+# managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Review daily using the sources below. Prefer first-party evidence. Keep verified rules when evidence is inconclusive. Preserve order and non-domain rules. Commit only when domain rules change.
+# source: https://code.claude.com/docs/en/network-config
+# source: https://code.claude.com/docs/en/desktop
+# source: https://claude.com/docs/third-party/claude-desktop/telemetry
+# source: https://claude.com/docs/claude-science/network-requirements
+# source: https://code.claude.com/docs/en/interactive-mode
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/anthropic
+# source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Claude/Claude.list
+
+# Anthropic website, Claude API and Claude Console
+DOMAIN-SUFFIX,anthropic.com
+
+# Claude web, desktop, mobile, Console sign-in and Claude Code docs
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.app
+
+# Claude user-generated content, artifacts and MCP Apps
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+
+# Anthropic-owned short links, developer blog and Academy
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claudeacademy.com
+
+# Anthropic network
+IP-ASN,399358,no-resolve
