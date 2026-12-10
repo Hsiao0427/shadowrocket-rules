@@ -6,10 +6,11 @@
 | --- | --- | --- |
 | [SpaceX.list](SpaceX.list) | `spacex` | Cursor、Grok（xAI）、X（Twitter）及其相关登录服务 |
 | [PlayStation.list](PlayStation.list) | `playstation` | PSN、商店、游戏下载和补丁、系统更新、PlayStation Plus、Remote Play、PlayStation Portal |
+| [Muse.list](Muse.list) | `muse` | Meta Muse 个人 AI 智能体（muse.ai 网页与 API、agent.meta.ai 入口、Secure VM）；共享的 Meta 账号和登录域名不收录 |
 
 ## 每日更新规则
 
-本节适用于人工维护和定时任务。每天从 `main` 读取两份清单，根据各文件的注释头独立检查。核实后的变动放到分支上，并打开拉取请求供仓库所有者审核合并。
+本节适用于人工维护和定时任务。每天从 `main` 读取三份清单，根据各文件的注释头独立检查。核实后的变动放到分支上，并打开拉取请求供仓库所有者审核合并。
 
 ### 1. 读取文件头
 
