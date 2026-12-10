@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | [SpaceX.list](SpaceX.list) | `spacex` | Cursor、Grok（xAI）、X（Twitter）及其相关登录服务 |
 | [PlayStation.list](PlayStation.list) | `playstation` | PSN、商店、游戏下载和补丁、系统更新、PlayStation Plus、Remote Play、PlayStation Portal |
-| [Muse.list](Muse.list) | `muse` | Meta Muse 个人 AI 智能体（muse.ai 网页与 API、agent.meta.ai 入口、Secure VM）；共享的 Meta 账号和登录域名不收录 |
+| [Meta.list](Meta.list) | `meta` | Meta 全部服务：Facebook、Instagram、Threads、WhatsApp、Messenger、Meta AI、Muse、Meta 账号中心、Meta Quest（Oculus）；统一一份清单，便于走同一节点 |
 
 ## 每日更新规则
 

@@ -1,11 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const fileNames = ['SpaceX.list', 'PlayStation.list', 'Muse.list'];
+const fileNames = ['SpaceX.list', 'PlayStation.list', 'Meta.list'];
 const domainPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/;
 const officialHosts = {
   'SpaceX.list': ['cursor.com', 'prod.cursor.com', 'docs.x.ai', 'docs.grok.com', 'help.x.com', 'developer.x.com'],
   'PlayStation.list': ['www.playstation.com', 'status.playstation.com', 'www.sie.com', 'sie.com'],
-  'Muse.list': ['muse.ai', 'ai.meta.com', 'about.fb.com'],
+  'Meta.list': ['www.facebook.com', 'developers.facebook.com', 'help.instagram.com', 'about.fb.com', 'www.threads.com', 'www.whatsapp.com', 'faq.whatsapp.com', 'www.messenger.com', 'dev.meta.ai', 'ai.meta.com', 'muse.ai'],
 };
 const communityHosts = ['github.com', 'raw.githubusercontent.com', 'www.netify.ai', 'www.peeringdb.org', 'bgp.he.net'];
 const safeHosts = new Set([...Object.values(officialHosts).flat(), ...communityHosts]);

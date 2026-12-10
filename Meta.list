@@ -1,0 +1,81 @@
+# schema-version: 1
+# ruleset-id: meta
+# services: ["Facebook","Instagram","Threads","WhatsApp","Messenger","Meta AI","Muse","Meta Accounts Center","Meta Quest (Oculus)"]
+# scope: First-party Meta Platforms domains so that all Meta services use one route: Facebook and shared Meta CDN, Instagram, Threads, WhatsApp, Messenger, Meta Accounts Center and Meta Quest on meta.com and oculus.com, Meta AI and Llama, and Muse. Preserve the Meta ASN rule during domain-only updates.
+# excludes: Third-party CDNs and hosts such as akamaihd.net, Meta defensive typo and look-alike registrations, retired or legacy Meta programs, open-source project domains, status and email-only domains, and third-party payment, analytics or font providers.
+# managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Review daily using the sources below. Prefer first-party evidence. Keep verified rules when evidence is inconclusive. Preserve order and non-domain rules. Commit only when domain rules change.
+# source: https://www.facebook.com/help/
+# source: https://www.facebook.com/privacy/policy/
+# source: https://www.facebook.com/help/278069664862989
+# source: https://developers.facebook.com/docs/
+# source: https://help.instagram.com/
+# source: https://about.fb.com/news/2025/04/new-features-threads-web-experience/
+# source: https://www.threads.com/
+# source: https://www.whatsapp.com/
+# source: https://faq.whatsapp.com/
+# source: https://www.messenger.com/
+# source: https://dev.meta.ai/
+# source: https://muse.ai/
+# source: https://muse.ai/privacy
+# source: https://muse.ai/terms
+# source: https://muse.ai/security-and-privacy
+# source: https://ai.meta.com/muse/download/
+# source: https://about.fb.com/news/2026/09/introducing-muse-small-business/
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/meta-ai
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/whatsapp
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/instagram
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/threads
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/messenger
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/oculus
+
+# Facebook and shared Meta infrastructure
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,facebook.net
+DOMAIN-SUFFIX,fb.com
+DOMAIN-SUFFIX,fb.me
+DOMAIN-SUFFIX,fb.watch
+DOMAIN-SUFFIX,fb.gg
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbsbx.com
+DOMAIN-SUFFIX,tfbnw.net
+
+# Instagram
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,ig.me
+
+# Threads
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,threads.net
+
+# WhatsApp
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net
+DOMAIN-SUFFIX,whatsappbusiness.com
+DOMAIN-SUFFIX,wa.me
+
+# Messenger
+DOMAIN-SUFFIX,messenger.com
+DOMAIN-SUFFIX,m.me
+
+# Meta account, Accounts Center and Meta Quest
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,atmeta.com
+DOMAIN-SUFFIX,oculus.com
+DOMAIN-SUFFIX,oculuscdn.com
+
+# Meta AI and Llama (meta.ai also covers the Muse entry host agent.meta.ai)
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,llama.com
+
+# Muse web app, API and Secure VM
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,metaaivm.com
+
+# Meta Platforms network
+IP-ASN,32934,no-resolve
