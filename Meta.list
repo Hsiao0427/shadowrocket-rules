@@ -66,6 +66,7 @@ DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,oculus.com
 DOMAIN-SUFFIX,oculuscdn.com
+DOMAIN-SUFFIX,oculusvr.com
 
 # Meta AI and Llama (meta.ai also covers the Muse entry host agent.meta.ai)
 DOMAIN-SUFFIX,meta.ai
