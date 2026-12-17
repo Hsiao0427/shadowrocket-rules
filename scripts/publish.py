@@ -9,7 +9,7 @@ import shutil
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = json.loads((ROOT/'sources.json').read_text())
+SOURCES = json.loads((ROOT/'sources/public/public.json').read_text())
 LIVE = ROOT/'published'
 PERSONAL = 'AppleIntelligence Claude Cursor Grok Muse OpenAI PlayStation Meta X Direct Proxy'.split()
 OPTIONAL = {'Direct', 'Proxy'}
@@ -81,7 +81,7 @@ def guard(key, before, after):
 def personal(root):
     out = {}
     for name in PERSONAL:
-        lines = (root/(name+'.list')).read_text().splitlines()
+        lines = (root/'sources/personal'/(name+'.list')).read_text().splitlines()
         domains, numbers = [], []
         for line in lines:
             if not line or line.startswith('#'):

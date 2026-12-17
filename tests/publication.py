@@ -1,11 +1,27 @@
 from pathlib import Path
+import json
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from publish import LIVE, ROOT, build, guard, normalize, personal, verify
+from publish import LIVE, ROOT, SOURCES, PERSONAL, build, guard, normalize, personal, verify
 
 class Publication(unittest.TestCase):
+    def test_source_layout(self):
+        self.assertEqual(list(ROOT.glob('*.list')), [])
+        self.assertEqual({f.stem for f in (ROOT/'sources/personal').glob('*.list')}, set(PERSONAL))
+        config = json.loads((ROOT/'sources/public/public.json').read_text())
+        self.assertEqual(config, SOURCES)
+        keys = [key for source in config.values() for key in source['files']]
+        self.assertEqual(len(keys), len(set(keys)), 'Repeated public output name')
+        self.assertEqual(set(keys), {f.stem for f in (LIVE/'public').glob('*.list')})
+        asns = {k: rows for k, rows in personal(ROOT).items() if k.startswith('asn/')}
+        self.assertEqual(asns, {
+            'asn/Claude': ['IP-ASN,399358,no-resolve'],
+            'asn/Meta': ['IP-ASN,32934,no-resolve'],
+            'asn/PlayStation': ['IP-ASN,33353,no-resolve','IP-ASN,25562,no-resolve'],
+        })
+
     def test_shape(self):
         for raw in ['','<html>','+.test.com,DIRECT','1.2.3.4','*.foo.org','https://foo.org','+.bad..host']:
             with self.assertRaises(ValueError):

@@ -25,9 +25,14 @@ const protectedParents = new Set([
 const commonPublicSuffix = /^(?:ac|asn|co|com|edu|firm|gen|go|gob|gov|id|ind|mil|ne|net|or|org|res|sch)\.[a-z]{2}$/;
 export const domainPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])$/;
 
+export const root = fileURLToPath(new URL('../', import.meta.url));
+export const personalDir = resolve(root, 'sources', 'personal');
+
 export async function readLists() {
-  const names = (await readdir('.')).filter(name => /\.list$/i.test(name));
-  return Object.fromEntries(await Promise.all(names.map(async name => [name, await readFile(name, 'utf8')])));
+  const misplaced = (await readdir(root)).filter(name => /\.list$/i.test(name));
+  if (misplaced.length) throw new Error('请将根目录清单放入 sources/personal/ ' + misplaced.join(', '));
+  const names = (await readdir(personalDir)).filter(name => /\.list$/i.test(name));
+  return Object.fromEntries(await Promise.all(names.map(async name => [name, await readFile(resolve(personalDir, name), 'utf8')])));
 }
 
 export function validate(contents) {

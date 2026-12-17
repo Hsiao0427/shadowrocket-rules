@@ -2,50 +2,79 @@
 
 给 Shadowrocket、Clash Verge 和 OpenClash 使用。每份清单只描述匹配条件，策略组、节点和默认出口由客户端配置决定。Mihomo 读取这类文本时使用 `behavior: classical` 和 `format: text`。
 
-## 清单与建议顺序
+## 维护入口
+
+改个人规则时编辑 [sources/personal/](sources/personal/)，更换公共规则库时编辑 [sources/public/public.json](sources/public/public.json)。客户端使用 [published/](published/) 中的发布版本。旧根目录的清单链接已停用，已有的 `published/` 订阅地址保持不变。
+
+| 路径 | 内容 | 维护方式 |
+| --- | --- | --- |
+| [sources/personal/](sources/personal/) | 11 份个人清单，含来源、范围、域名及 4 条 ASN | 手动维护，增删域名时保留说明和 ASN |
+| [sources/public/public.json](sources/public/public.json) | 公共仓库、分支、文件路径与输出名称 | 更换来源时核对文件格式和输出名称 |
+| [published/personal/](published/personal/) | 个人清单中的域名规则 | 自动生成 |
+| [published/public/](published/public/) | 公共规则库的域名规则 | 自动生成 |
+| [published/asn/](published/asn/) | 从个人清单提取的网络编号规则 | 自动生成 |
+| [published/manifest.json](published/manifest.json) | 公共来源版本、文件条数和 SHA-256 | 自动生成 |
+| [scripts/](scripts/)、[tests/](tests/)、[.github/workflows/](.github/workflows/) | 校验、转换、测试和定时发布 | 修改逻辑时同步维护 |
+
+日常只改来源文件，保持输出名称稳定。修改后查看 [发布记录](https://github.com/Hsiao0427/shadowrocket-rules/actions/workflows/publish.yml)。外部维护工具如果保存了旧路径，也要改用上面的维护入口。
+
+## 个人清单与建议顺序
 
 按表格从上到下匹配。手动例外优先，AI 在社交和通用 Apple 规则之前。游戏共用一个可手动切换的组，默认直连。未命中时继续匹配客户端的其他规则，最终默认直连。
 
 | 清单 | 覆盖范围 | 建议去向 |
 | --- | --- | --- |
-| [Direct.list](Direct.list) | 手动指定直连 | DIRECT |
-| [Proxy.list](Proxy.list) | 手动指定代理 | 手选代理 |
-| [AppleIntelligence.list](AppleIntelligence.list) | Siri、听写、私有云计算与扩展的指定主机 | AI |
-| [Claude.list](Claude.list) | Claude、Claude Code、Anthropic | AI |
-| [Cursor.list](Cursor.list) | 编辑器、云端代理与下载 | AI |
-| [Grok.list](Grok.list) | Grok、xAI、相关登录与 grok.x.com | AI |
-| [Muse.list](Muse.list) | Muse、Meta AI、Llama、Vibes | AI |
-| [OpenAI.list](OpenAI.list) | ChatGPT、API、登录与资源 | AI |
-| [X.list](X.list) | X、Twitter、短链与媒体 | X |
-| [Meta.list](Meta.list) | Facebook、Instagram、WhatsApp、Threads、Messenger、账户与 Quest | Meta |
-| [PlayStation.list](PlayStation.list) | PSN、商店、游戏与更新下载 | 游戏 |
+| [Direct.list](sources/personal/Direct.list) | 手动指定直连 | DIRECT |
+| [Proxy.list](sources/personal/Proxy.list) | 手动指定代理 | 手选代理 |
+| [AppleIntelligence.list](sources/personal/AppleIntelligence.list) | Siri、听写、私有云计算与扩展的指定主机 | AI |
+| [Claude.list](sources/personal/Claude.list) | Claude、Claude Code、Anthropic | AI |
+| [Cursor.list](sources/personal/Cursor.list) | 编辑器、云端代理与下载 | AI |
+| [Grok.list](sources/personal/Grok.list) | Grok、xAI、相关登录与 grok.x.com | AI |
+| [Muse.list](sources/personal/Muse.list) | Muse、Meta AI、Llama、Vibes | AI |
+| [OpenAI.list](sources/personal/OpenAI.list) | ChatGPT、API、登录与资源 | AI |
+| [X.list](sources/personal/X.list) | X、Twitter、短链与媒体 | X |
+| [Meta.list](sources/personal/Meta.list) | Facebook、Instagram、WhatsApp、Threads、Messenger、账户与 Quest | Meta |
+| [PlayStation.list](sources/personal/PlayStation.list) | PSN、商店、游戏与更新下载 | 游戏 |
 
 **旧订阅迁移**　原 `SpaceX.list` 已删除，改用 Cursor、Grok、X 三份。原 `Meta.list` 拆成 Meta 和 Muse 两份。仅保留旧链接会漏掉规则。Direct 和 Proxy 仅供手工维护，文件只有注释时应跳过，不生成空的规则提供器。
 
 Grok 的 `grok.x.com` 要先于 X 的 `x.com`。Muse 的 `ai.meta.com`、`aidemos.meta.com` 要先于 Meta 的 `meta.com`。仅凭域名无法区分同一主机上不同页面或共享登录流量。若只有 IP，可能命中更宽的 ASN 规则。
+
+## ASN 如何匹配
+
+ASN 是网络的自治系统编号。客户端已经知道目标 IP 时，可以通过本地 ASN 数据库识别它所属的网络。以 `IP-ASN,32934,no-resolve` 为例，Mihomo 不会为了这条规则单独解析域名，已有目标 IP 时仍可匹配。
+
+| 源清单 | 网络 | 发布文件 |
+| --- | --- | --- |
+| [Claude.list](sources/personal/Claude.list) | Anthropic，AS399358 | [asn/Claude.list](published/asn/Claude.list) |
+| [Meta.list](sources/personal/Meta.list) | Meta，AS32934 | [asn/Meta.list](published/asn/Meta.list) |
+| [PlayStation.list](sources/personal/PlayStation.list) | Sony Interactive Entertainment，AS33353 和 AS25562 | [asn/PlayStation.list](published/asn/PlayStation.list) |
+
+这 4 条规则来自上表中的个人清单。多个服务可能共用网络，例如 Meta 社交服务和 Muse。先匹配具体服务域名，再匹配 ASN，最后检查 GFW。客户端若仅有 IP，则无法保证区分同一网络内的所有服务。调整 ASN 前需核实归属，同步复核发布脚本中的编号和回归测试。普通域名更新不会改动这些编号。
 
 ## 修改和检查
 
 - 这是公开仓库。不要上传订阅地址、密钥、内网信息或含私人标识的域名。
 - 查看清单头部的服务范围和来源。优先核对官方文档，社区清单提供候选。共享服务只写确认过的具体主机。短时访问失败不作为删规则的依据。
 - 一行一条，使用小写域名。精确主机写 `DOMAIN,host.example.com`，整组子域写 `DOMAIN-SUFFIX,example.com`。保留已有的 `IP-ASN,编号,no-resolve`。同一域名只放一处，手动清单允许覆盖服务清单下更具体的子域。
-- 在根目录用 Node.js 22 或更新版本运行以下命令，无需安装依赖。
+- 在仓库根目录用 Node.js 22 或更新版本和 Python 3 运行以下命令，无需安装依赖。
 
 ```sh
 node --check scripts/update_rules.mjs
 node scripts/validate.mjs
 node --test scripts/validate.test.mjs
+python3 tests/publication.py
 ```
 
 检查包括缺失或空的服务清单、格式、重复、父子域覆盖、常见公共后缀和部分共享域名。单标签后缀只允许 PlayStation 清单原有的 `playstation`。检查范围有限，域名用途和可用性仍需核实。
 
 推送到 main、向 main 提交拉取请求或手动运行 [Validate personal rules](https://github.com/Hsiao0427/shadowrocket-rules/actions/workflows/validate.yml) 时，GitHub Actions 会执行相同检查。检查只读，直接提交后才会出结果，失败不会自动回滚。这项只读检查不调用模型，也不部署客户端。
 
-`scripts/update_rules.mjs` 是独立的手动维护工具。联网执行 `plan` 时会检查服务清单的来源，设置了 `OPENAI_API_KEY` 时还会请求模型。手动审核后用 `apply` 复查新增主机，整批通过校验才写入。两份手动清单不参与自动增补。
+`scripts/update_rules.mjs` 是独立的手动维护工具。联网执行 `plan` 时会检查服务清单的来源，设置了 `OPENAI_API_KEY` 时还会请求模型。计划中的文件名仍使用 `Claude.list` 这样的短文件名。手动审核后用 `apply` 复查新增主机，整批通过校验才写回 `sources/personal/`。两份手动清单不参与自动增补。
 
 ## 客户端规则发布
 
-[发布任务](https://github.com/Hsiao0427/shadowrocket-rules/actions/workflows/publish.yml) 在北京时间每天 07:17 排程，也会在根目录清单、来源或构建代码提交后运行。GitHub 可能延迟启动。上方只读检查和本任务分开。个人清单仍由维护者编辑，定时运行只读取已经提交的清单。
+[发布任务](https://github.com/Hsiao0427/shadowrocket-rules/actions/workflows/publish.yml) 在北京时间每天 07:17 排程，也会在个人清单、公共来源配置或构建代码提交到 main 后运行。GitHub 可能延迟启动。上方只读检查和本任务分开。个人清单仍由维护者编辑，定时运行只读取已经提交的清单。
 
 客户端只订阅 [published](published/) 下的稳定文件。例如 [OpenAI.list](https://raw.githubusercontent.com/Hsiao0427/shadowrocket-rules/main/published/personal/OpenAI.list) 和 [gfw.list](https://raw.githubusercontent.com/Hsiao0427/shadowrocket-rules/main/published/public/gfw.list)。格式为 classical text，所有客户端共用。域名优先，asn 目录放在域名规则后、GFW 前。按 [manifest.json](published/manifest.json) 里的 count 跳过空表。一个提交发布整批文件，各客户端刷新时间可能不同。
 
@@ -55,7 +84,7 @@ node --test scripts/validate.test.mjs
 
 ### 公共数据来源与许可
 
-[来源路径](sources.json) 与清单中的提交号可定位原文，原项目作者保留各自权利。public 目录是以下公开规则的转换版本，按 [GNU GPL v3](licenses/GPL-3.0.txt) 提供。[转换脚本](scripts/publish.py) 提取域名，转换精确匹配和后缀语法，并去除重复项。各版本的变更日期见 Git 提交时间。
+[来源路径](sources/public/public.json) 与清单中的提交号可定位原文，原项目作者保留各自权利。public 目录是以下公开规则的转换版本，按 [GNU GPL v3](licenses/GPL-3.0.txt) 提供。[转换脚本](scripts/publish.py) 提取域名，转换精确匹配和后缀语法，并去除重复项。各版本的变更日期见 Git 提交时间。
 
 - [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 提供服务分类。
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 提供 GFW。

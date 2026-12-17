@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-import { domainPattern, readLists, services as fileNames, validate } from './validate.mjs';
+import { resolve } from 'node:path';
+import { domainPattern, personalDir, readLists, root, services as fileNames, validate } from './validate.mjs';
 
 const officialHosts = {
   'Cursor.list': ['cursor.com', 'prod.cursor.com', 'docs.grok.com'],
@@ -168,7 +169,7 @@ if (mode === 'plan') {
       if (uncovered.length) console.log('Community candidates for ' + file + ': ' + uncovered.slice(0, 25).join(', '));
     }
   })));
-  const readme = await readFile('README.md', 'utf8');
+  const readme = await readFile(resolve(root, 'README.md'), 'utf8');
   try {
     candidates.push(...await searchWithOpenAI({ readme, files }));
   } catch (error) {
@@ -212,7 +213,7 @@ if (mode === 'plan') {
   }
   validate({ ...contents, ...files });
   for (const file of fileNames) {
-    if (contents[file] !== files[file]) await writeFile(file, files[file]);
+    if (contents[file] !== files[file]) await writeFile(resolve(personalDir, file), files[file]);
   }
   const details = additions.map(item => '+ ' + item.file + ' DOMAIN,' + item.domain + ' — ' + item.source);
   await writeFile(planPath + '.commit', ['Update verified service domains', '', ...details, ''].join('\n'));

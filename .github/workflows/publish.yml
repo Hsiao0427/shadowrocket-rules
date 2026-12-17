@@ -3,8 +3,8 @@ on:
   push:
     branches: [main]
     paths:
-      - '*.list'
-      - sources.json
+      - 'sources/personal/*.list'
+      - 'sources/public/public.json'
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/publish.yml'
