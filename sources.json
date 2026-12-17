@@ -1,0 +1,45 @@
+{
+  "MetaCubeX/meta-rules-dat": {
+    "branch": "meta",
+    "files": {
+      "apple": "geo/geosite/apple.list",
+      "google": "geo/geosite/google.list",
+      "youtube": "geo/geosite/youtube.list",
+      "google-gemini": "geo/geosite/google-gemini.list",
+      "microsoft": "geo/geosite/microsoft.list",
+      "github": "geo/geosite/github.list",
+      "github-copilot": "geo/geosite/github-copilot.list",
+      "playstation": "geo/geosite/playstation.list",
+      "nintendo": "geo/geosite/nintendo.list",
+      "xbox": "geo/geosite/xbox.list",
+      "steam": "geo/geosite/steam.list",
+      "epicgames": "geo/geosite/epicgames.list",
+      "ea": "geo/geosite/ea.list",
+      "rockstar": "geo/geosite/rockstar.list",
+      "spotify": "geo/geosite/spotify.list",
+      "netflix": "geo/geosite/netflix.list",
+      "disney": "geo/geosite/disney.list",
+      "hbo": "geo/geosite/hbo.list",
+      "primevideo": "geo/geosite/primevideo.list",
+      "openai": "geo/geosite/openai.list",
+      "xai": "geo/geosite/xai.list",
+      "meta-ai": "geo/geosite/meta-ai.list",
+      "meta": "geo/geosite/meta.list",
+      "twitter": "geo/geosite/twitter.list",
+      "cursor": "geo/geosite/cursor.list",
+      "anthropic": "geo/geosite/anthropic.list"
+    }
+  },
+  "Loyalsoldier/clash-rules": {
+    "branch": "release",
+    "files": {
+      "gfw": "gfw.txt"
+    }
+  },
+  "TG-Twilight/AWAvenue-Ads-Rule": {
+    "branch": "main",
+    "files": {
+      "ads": "Filters/AWAvenue-Ads-Rule-Clash-Only.Ads.yaml"
+    }
+  }
+}

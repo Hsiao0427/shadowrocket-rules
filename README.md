@@ -39,6 +39,24 @@ node --test scripts/validate.test.mjs
 
 检查包括缺失或空的服务清单、格式、重复、父子域覆盖、常见公共后缀和部分共享域名。单标签后缀只允许 PlayStation 清单原有的 `playstation`。检查范围有限，域名用途和可用性仍需核实。
 
-推送到 main、向 main 提交拉取请求或手动运行 [Validate personal rules](https://github.com/Hsiao0427/shadowrocket-rules/actions/workflows/validate.yml) 时，GitHub Actions 会执行相同检查。检查只读，直接提交后才会出结果，失败不会自动回滚。它不会定时更新规则、调用模型或部署客户端。
+推送到 main、向 main 提交拉取请求或手动运行 [Validate personal rules](https://github.com/Hsiao0427/shadowrocket-rules/actions/workflows/validate.yml) 时，GitHub Actions 会执行相同检查。检查只读，直接提交后才会出结果，失败不会自动回滚。这项只读检查不调用模型，也不部署客户端。
 
 `scripts/update_rules.mjs` 是独立的手动维护工具。联网执行 `plan` 时会检查服务清单的来源，设置了 `OPENAI_API_KEY` 时还会请求模型。手动审核后用 `apply` 复查新增主机，整批通过校验才写入。两份手动清单不参与自动增补。
+
+## 客户端规则发布
+
+[发布任务](https://github.com/Hsiao0427/shadowrocket-rules/actions/workflows/publish.yml) 在北京时间每天 07:17 排程，也会在根目录清单、来源或构建代码提交后运行。GitHub 可能延迟启动。上方只读检查和本任务分开。个人清单仍由维护者编辑，定时运行只读取已经提交的清单。
+
+客户端只订阅 [published](published/) 下的稳定文件。例如 [OpenAI.list](https://raw.githubusercontent.com/Hsiao0427/shadowrocket-rules/main/published/personal/OpenAI.list) 和 [gfw.list](https://raw.githubusercontent.com/Hsiao0427/shadowrocket-rules/main/published/public/gfw.list)。格式为 classical text，所有客户端共用。域名优先，asn 目录放在域名规则后、GFW 前。按 [manifest.json](published/manifest.json) 里的 count 跳过空表。一个提交发布整批文件，各客户端刷新时间可能不同。
+
+每个公共仓库固定到一个提交后再下载。来源超期、网络失败、格式异常、关键样例未通过、单表增删合计超过 15%（至少允许 3 条）或全批超过 500 条都会阻止本次发布。无内容变化不提交。失败时已发布文件保持原样。大幅变化需核对后手工更新基线。发布历史可在 [提交记录](https://github.com/Hsiao0427/shadowrocket-rules/commits/main/published) 查看。
+
+如需回退，在发布任务的 Run workflow 中填写历史稳定提交的完整 SHA 到 rollback。只恢复 published 并暂停后续发布。修正源文件后，留空 rollback，勾选 resume 重新检查。客户端下一次成功拉取时才会看到恢复的版本。
+
+### 公共数据来源与许可
+
+[来源路径](sources.json) 与清单中的提交号可定位原文，原项目作者保留各自权利。public 目录是以下公开规则的转换版本，按 [GNU GPL v3](licenses/GPL-3.0.txt) 提供。[转换脚本](scripts/publish.py) 提取域名，转换精确匹配和后缀语法，并去除重复项。各版本的变更日期见 Git 提交时间。
+
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 提供服务分类。
+- [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 提供 GFW。
+- [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 提供广告域名。

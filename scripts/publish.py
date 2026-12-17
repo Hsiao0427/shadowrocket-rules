@@ -1,0 +1,164 @@
+"""Build classical text rules from public inputs only. No client policies or credentials."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = json.loads((ROOT/'sources.json').read_text())
+LIVE = ROOT/'published'
+PERSONAL = 'AppleIntelligence Claude Cursor Grok Muse OpenAI PlayStation Meta X Direct Proxy'.split()
+OPTIONAL = {'Direct', 'Proxy'}
+ASN = {'Meta': {'32934'}, 'PlayStation': {'33353','25562'}, 'Claude': {'399358'}}
+LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
+PROTECTED = {'co.uk','com.cn','com.tw','com.hk','co.jp','github.io','cloudfront.net',
+             'amazonaws.com','cloudflare.com','googleapis.com','pages.dev','azurewebsites.net'}
+REQUIRED = {'public/gfw':['www.wikipedia.org','www.reddit.com'],
+            'public/github':['raw.githubusercontent.com','api.github.com'],
+            'public/nintendo':['nintendo.com'], 'public/google':['maps.google.com'],
+            'personal/OpenAI':['chatgpt.com','api.openai.com'],
+            'personal/AppleIntelligence':['apple-relay.apple.com','guzzoni.apple.com'],
+            'personal/Grok':['grok.x.com'],'personal/Muse':['ai.meta.com','muse.ai'],
+            'personal/Cursor':['cursor.com'],'personal/Claude':['claude.ai']}
+NEVER_BLOCK = ['apple.com','push.apple.com','wechat.com','p3-tt.byteimg.com','maps.google.com',
+               'chatgpt.com','raw.githubusercontent.com','github.com','api.anthropic.com',
+               'grok.com','muse.ai','api.openai.com','www.baidu.com','www.jd.com']
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def get(url):
+    req = Request(url, headers={'User-Agent': 'personal-rules-check'})
+    with urlopen(req, timeout=30) as response:
+        require(response.url == url, 'Unexpected redirect')
+        data = response.read(2_000_001)
+    require(0 < len(data) <= 2_000_000, 'Invalid size')
+    return data.decode('utf-8-sig')
+
+def normalize(name, raw):
+    lines = raw.strip().splitlines()
+    if name in ('ads','gfw'):
+        # Accept only the simple quoted YAML payload actually used by these sources.
+        lines = [line for line in lines if line.strip() and not line.startswith('#')]
+        require(lines and lines.pop(0) == 'payload:', name + ' payload')
+        require(all(re.fullmatch("  - '[^']+'", x) for x in lines), name + ' unexpected YAML')
+        lines = [line[5:-1] for line in lines]
+    result = []
+    for line in lines:
+        host = line.removeprefix('+.').lower()
+        require(len(host) <= 253 and all(LABEL.fullmatch(x) for x in host.split('.'))
+                and not host.split('.')[-1].isdigit(), name + ' invalid domain')
+        result.append(('DOMAIN-SUFFIX,' if line.startswith('+.') else 'DOMAIN,')+host)
+    require(result, name + ' empty')
+    return list(dict.fromkeys(result))
+
+def matches(lines, host):
+    return any(('DOMAIN,'+host == line or line.startswith('DOMAIN-SUFFIX,') and
+                (host == line[14:] or host.endswith('.'+line[14:]))) for line in lines)
+
+def guard(key, before, after):
+    require(after or key in {'personal/Direct','personal/Proxy'}, key+' unexpectedly empty')
+    delta = set(before) ^ set(after)
+    require(len(delta) <= max(3, int(len(before)*0.15)), key+' excessive change')
+    for line in set(after)-set(before):
+        host = line.split(',')[1]
+        require('.' in host and host not in PROTECTED, key+' broad rule '+line)
+        if key.startswith('personal/') and key.split('/')[1] in OPTIONAL:
+            require(host not in {'apple.com','google.com','github.com','openai.com','chatgpt.com'},
+                    'Review critical override')
+    for host in REQUIRED.get(key, []):
+        require(matches(after,host), key+' missing '+host)
+    if key == 'public/ads':
+        for host in NEVER_BLOCK:
+            require(not matches(after,host), 'Ad list blocks '+host)
+    return len(delta)
+
+def personal(root):
+    out = {}
+    for name in PERSONAL:
+        lines = (root/(name+'.list')).read_text().splitlines()
+        domains, numbers = [], []
+        for line in lines:
+            if not line or line.startswith('#'):
+                continue
+            if line.startswith('IP-ASN,'):
+                numbers.append(line)
+            else:
+                require(re.fullmatch(r'DOMAIN(?:-SUFFIX)?,[a-z0-9.-]+', line), 'Invalid personal rule')
+                domains.append(line)
+        expected = {'IP-ASN,'+n+',no-resolve' for n in ASN.get(name, set())}
+        require(set(numbers)==expected, name+' ASN change requires review')
+        out['personal/'+name] = domains
+        if numbers:
+            out['asn/'+name] = numbers
+    return out
+
+def snapshot(fetch=get):
+    rules, origins = {}, {}
+    for repo, spec in SOURCES.items():
+        info = json.loads(fetch('https://api.github.com/repos/'+repo+'/commits/'+spec['branch']))
+        sha, date = info['sha'], info['commit']['committer']['date']
+        require(re.fullmatch('[0-9a-f]{40}',sha), 'Invalid commit')
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(date.replace('Z','+00:00'))).days
+        require(-1 <= age <= (60 if 'AWAvenue' in repo else 7), repo+' is stale')
+        origins[repo] = {'commit':sha, 'date':date}
+        def one(pair):
+            name, path = pair
+            raw = fetch(f'https://raw.githubusercontent.com/{repo}/{sha}/{path}')
+            return 'public/'+name, normalize(name,raw)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            rules.update(pool.map(one,spec['files'].items()))
+    return rules, origins
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def verify(folder):
+    manifest = json.loads((folder/'manifest.json').read_text())
+    for name, entry in manifest['files'].items():
+        raw = (folder/(name+'.list')).read_bytes()
+        require(digest(raw)==entry['sha256'] and len(raw.splitlines())==entry['count'], name+' integrity')
+    return manifest
+
+def build(rules, origins, previous, dest):
+    # All integrity and difference checks happen in the worktree before any git update.
+    baseline = verify(previous) if previous else None
+    if baseline:
+        require(set(rules)==set(baseline['files']), 'File set changed')
+    manifest = {'format':1,'sources':origins,'files':{}}
+    total = 0
+    for key, rows in sorted(rules.items()):
+        old = (previous/(key+'.list')).read_text().splitlines() if baseline else rows
+        changed = guard(key,old,rows)
+        if changed:
+            print(key, 'added',len(set(rows)-set(old)), 'removed',len(set(old)-set(rows)))
+        total += changed
+        body = ''.join(r+'\n' for r in rows).encode()
+        manifest['files'][key] = {'count':len(rows),'sha256':digest(body)}
+    require(total<=500, 'Review combined changes')
+    if baseline and manifest['files']==baseline['files']:
+        print('No changes')
+        return
+    require(dest != previous, 'Use a staging directory')
+    if dest.exists():
+        shutil.rmtree(dest)
+    for key, rows in rules.items():
+        path = dest/(key+'.list')
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(''.join(r+'\n' for r in rows))
+    (dest/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+    verify(dest)
+    print(len(rules), 'lists,', sum(map(len,rules.values())), 'rules')
+
+if __name__=='__main__':
+    public, origins = snapshot()
+    stage = ROOT/'.candidate'
+    build({**public, **personal(ROOT)}, origins, LIVE, stage)
+    if stage.exists():
+        shutil.rmtree(LIVE)
+        stage.rename(LIVE)

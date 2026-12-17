@@ -1,0 +1,187 @@
+{
+  "files": {
+    "asn/Claude": {
+      "count": 1,
+      "sha256": "6ca783ae0b5d34354e908ac0737b9eaf191234bc9e98c8f227bf5951e61222a9"
+    },
+    "asn/Meta": {
+      "count": 1,
+      "sha256": "6a0532243d2e39cc7082894664ec1087a28190e8a5318b132ec71069ed634740"
+    },
+    "asn/PlayStation": {
+      "count": 2,
+      "sha256": "9970d9aa160f5580d2b1b3b34805471156571bb57d55a02246cafb50fa3e1714"
+    },
+    "personal/AppleIntelligence": {
+      "count": 6,
+      "sha256": "061baba3dc21fca038be89dc75b0ab44c0098a5a6af3d0127b39c2ea20522e26"
+    },
+    "personal/Claude": {
+      "count": 10,
+      "sha256": "768a70f827dcbbadd48c793e12199eef499ad427b63cf743393ff92c4d3d6341"
+    },
+    "personal/Cursor": {
+      "count": 10,
+      "sha256": "450e0cf73fd6add23a8e1f5aaf7e780cf2d2373cb8243ef409d3423068a90fab"
+    },
+    "personal/Direct": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "personal/Grok": {
+      "count": 10,
+      "sha256": "a279c7aa65f9854f77f7696d56359c8024e08754a6edda14928933cab45a3667"
+    },
+    "personal/Meta": {
+      "count": 26,
+      "sha256": "7895be7733b7ae83afc7aa5b47cf5f58c4eb13d45ef6048355050ff85738597b"
+    },
+    "personal/Muse": {
+      "count": 9,
+      "sha256": "faac85d88b821f151ec6b66398afbeca6a859665fd1fa270abf6d6b8d68d8f3f"
+    },
+    "personal/OpenAI": {
+      "count": 6,
+      "sha256": "303616569fd7ca70f29d9e1c0be9e47bb0106853d8a854d55e9b375ba70100eb"
+    },
+    "personal/PlayStation": {
+      "count": 14,
+      "sha256": "4f54766565d66e9296025d01ce97520bf40656c696a13a9502db0ed9189780ff"
+    },
+    "personal/Proxy": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "personal/X": {
+      "count": 14,
+      "sha256": "d7c551c53997e1bf523d41fe9769f7145aaff0b58a30ee322821800235e3137d"
+    },
+    "public/ads": {
+      "count": 653,
+      "sha256": "c7117b3727d24fdc6c152901cf6c51878ff7bcedffbb6385d77ffb9dd653e1fa"
+    },
+    "public/anthropic": {
+      "count": 21,
+      "sha256": "43280b27ec57d910f35258f95b54e510968b17a9fd3de0d40581eb594f8e5a24"
+    },
+    "public/apple": {
+      "count": 1671,
+      "sha256": "47cf57e10e179f59ba3a84845ab86a3b1b839b213865f8e6f153cddb87fd5efe"
+    },
+    "public/cursor": {
+      "count": 5,
+      "sha256": "c96090fa0c73a439a93440c22a8af0bad1bf15983651692fa00b90139b847114"
+    },
+    "public/disney": {
+      "count": 224,
+      "sha256": "76460717d94781bb508a203ecdf6b751f8b2d7989a410d1d7ba798e34e1c5534"
+    },
+    "public/ea": {
+      "count": 165,
+      "sha256": "fff42911f9f0d19b5ac25c7463cb1bb67c941373f15d1b4bc94ab26d18a197ac"
+    },
+    "public/epicgames": {
+      "count": 30,
+      "sha256": "a729388408a1628d7ddf53e025f22c6ecfc41bad36fc94e8d7175b188d9386a3"
+    },
+    "public/gfw": {
+      "count": 4489,
+      "sha256": "57841840654e3f2dc94f647005cfcbe485bbf214026d27ef6bb26e72d4414feb"
+    },
+    "public/github": {
+      "count": 66,
+      "sha256": "6d492b515f984c65de2e404e2378d25b0fb7b1a13e655dbb540422102c71fe4d"
+    },
+    "public/github-copilot": {
+      "count": 7,
+      "sha256": "5af27f4833c5b51b55eb73401a6595f849cddf44a712cc428bffec2de6ac1007"
+    },
+    "public/google": {
+      "count": 1088,
+      "sha256": "9074bc64028b187ab10ec825f81b337d1467d26e14921249dcbe5b7dff114a24"
+    },
+    "public/google-gemini": {
+      "count": 58,
+      "sha256": "44450cb347cc64cae382ddd86a1013af90eb0f0c34456456d9eec21b0d6bd9c0"
+    },
+    "public/hbo": {
+      "count": 65,
+      "sha256": "41216947f4d820c755285ed0fce2aea4cfabaa076b0214b586eb4eb3c8aa76e5"
+    },
+    "public/meta": {
+      "count": 557,
+      "sha256": "8ad300d2b2e3ecf324a5c55a0477c5cf15ea383288bd1d42de42ce255c951998"
+    },
+    "public/meta-ai": {
+      "count": 8,
+      "sha256": "c09e152b3b4f45eb9112907f8210bc60d18f3b51f0977d8f05a3fdb32de80858"
+    },
+    "public/microsoft": {
+      "count": 758,
+      "sha256": "9742eae5b25618b52cbc2a00403b7c00014ff9b925d3b7cade4a342feac5af0b"
+    },
+    "public/netflix": {
+      "count": 24,
+      "sha256": "d0b06409f66c2f537792aa2886a4f31c667af27519cf132d12942d6fba812185"
+    },
+    "public/nintendo": {
+      "count": 124,
+      "sha256": "66f455920f7644dc6cfce6cc20f745fa0206f9d81d11b6f84ad23417520ed68d"
+    },
+    "public/openai": {
+      "count": 29,
+      "sha256": "a6b72065b9fcec58538096878cf70cf5bb0ae08235164687f72b1c94ec7a02fd"
+    },
+    "public/playstation": {
+      "count": 5,
+      "sha256": "25e87e416aad57d841104816d382eb041293d7babb304b7ebf1394190388c44c"
+    },
+    "public/primevideo": {
+      "count": 24,
+      "sha256": "215d4c547896e09c28a773812f1e8413350991e4261b570190a5079011bb9b74"
+    },
+    "public/rockstar": {
+      "count": 7,
+      "sha256": "a4106477cf1957610cff8668548b047bf7bf11e50c72a5d9d074c02a40d373d5"
+    },
+    "public/spotify": {
+      "count": 28,
+      "sha256": "a80193442684393ab987f3cb2a268fa141a56f385f9183c56aa5045ff7e97d57"
+    },
+    "public/steam": {
+      "count": 61,
+      "sha256": "959e3e3fd3f779d90a2a787845898fc4a66b9be5842d6f7c528a9b415e6e9766"
+    },
+    "public/twitter": {
+      "count": 24,
+      "sha256": "74f3f9f4a004ce32af096e45fdc9dcb54c781f3719d0763e2bb9778078e0256c"
+    },
+    "public/xai": {
+      "count": 5,
+      "sha256": "7b5e51460f504ac598b1a33d1cd8071338b7d40a131dfca1bce55008c36b587c"
+    },
+    "public/xbox": {
+      "count": 42,
+      "sha256": "757eaac4aeb9e560398c18563b394424033aeba5269c728d6a7cbf62439ad083"
+    },
+    "public/youtube": {
+      "count": 179,
+      "sha256": "f3c7c1cdc8c7cc8b44887b4e5b64940f1fe736963393cc44be320b7d35621f60"
+    }
+  },
+  "format": 1,
+  "sources": {
+    "Loyalsoldier/clash-rules": {
+      "commit": "e249809d45dc9e7da444114422b8a4773e72ac69",
+      "date": "2026-12-16T22:34:45Z"
+    },
+    "MetaCubeX/meta-rules-dat": {
+      "commit": "76807ccacb0c5fa7fbaabd3653bd1b1071c7dc08",
+      "date": "2026-12-17T02:40:51Z"
+    },
+    "TG-Twilight/AWAvenue-Ads-Rule": {
+      "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
+      "date": "2026-12-02T03:21:56Z"
+    }
+  }
+}

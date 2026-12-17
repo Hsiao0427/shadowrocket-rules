@@ -1,0 +1,76 @@
+name: Publish verified rules
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.list'
+      - sources.json
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/publish.yml'
+  schedule:
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: '恢复历史发布并暂停更新，填写完整 commit SHA。正常更新请留空'
+        type: string
+        required: false
+      resume:
+        description: '解除暂停并重新检查'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency:
+  group: publish-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Check, stage or roll back
+        env:
+          ROLLBACK: ${{ inputs.rollback }}
+          RESUME: ${{ inputs.resume }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$ROLLBACK" ]]; then
+            [[ "$ROLLBACK" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$ROLLBACK" HEAD
+            git restore --source="$ROLLBACK" --worktree -- published
+            python3 -c 'from scripts.publish import LIVE, verify; verify(LIVE)'
+            echo "$ROLLBACK" > PUBLISH_PAUSED
+          else
+            if [[ -f PUBLISH_PAUSED && "$RESUME" != true ]]; then
+              echo "::notice::Publication paused"
+              exit 0
+            fi
+            node scripts/validate.mjs
+            node --test scripts/validate.test.mjs
+            python3 tests/publication.py
+            python3 scripts/publish.py
+            python3 tests/publication.py
+            rm -f PUBLISH_PAUSED
+          fi
+          git add -- published
+          if [[ -f PUBLISH_PAUSED ]] || git ls-files --error-unmatch PUBLISH_PAUSED >/dev/null 2>&1; then
+            git add -A -- PUBLISH_PAUSED
+          fi
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the complete snapshot in one commit
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish checked rules or restore stable snapshot'
+          git push origin HEAD:main
