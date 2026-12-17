@@ -1,0 +1,24 @@
+name: Validate personal rules
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check lists and routing samples
+        run: |
+          node --check scripts/update_rules.mjs
+          node scripts/validate.mjs
+          node --test scripts/validate.test.mjs

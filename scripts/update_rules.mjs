@@ -1,11 +1,15 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const fileNames = ['SpaceX.list', 'PlayStation.list', 'Meta.list', 'Claude.list', 'AppleIntelligence.list'];
-const domainPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/;
+import { domainPattern, readLists, services as fileNames, validate } from './validate.mjs';
+
 const officialHosts = {
-  'SpaceX.list': ['cursor.com', 'prod.cursor.com', 'docs.x.ai', 'docs.grok.com', 'help.x.com', 'developer.x.com'],
+  'Cursor.list': ['cursor.com', 'prod.cursor.com', 'docs.grok.com'],
+  'Grok.list': ['docs.x.ai', 'docs.grok.com'],
+  'X.list': ['help.x.com', 'developer.x.com'],
+  'OpenAI.list': ['help.openai.com', 'platform.openai.com'],
+  'Muse.list': ['dev.meta.ai', 'ai.meta.com', 'muse.ai', 'about.fb.com'],
   'PlayStation.list': ['www.playstation.com', 'status.playstation.com', 'www.sie.com', 'sie.com'],
-  'Meta.list': ['www.facebook.com', 'developers.facebook.com', 'help.instagram.com', 'about.fb.com', 'www.threads.com', 'www.whatsapp.com', 'faq.whatsapp.com', 'www.messenger.com', 'dev.meta.ai', 'ai.meta.com', 'muse.ai'],
+  'Meta.list': ['www.facebook.com', 'developers.facebook.com', 'help.instagram.com', 'about.fb.com', 'www.threads.com', 'www.whatsapp.com', 'faq.whatsapp.com', 'www.messenger.com'],
   'Claude.list': ['code.claude.com', 'claude.com'],
   'AppleIntelligence.list': ['support.apple.com', 'security.apple.com'],
 };
@@ -125,7 +129,9 @@ async function searchWithOpenAI(context) {
 
 const [mode, planPath] = process.argv.slice(2);
 if (!['plan', 'apply'].includes(mode) || !planPath) throw new Error('Use plan or apply and a plan file path');
-const files = Object.fromEntries(await Promise.all(fileNames.map(async name => [name, await readFile(name, 'utf8')])));
+const contents = await readLists();
+validate(contents);
+const files = Object.fromEntries(fileNames.map(name => [name, contents[name]]));
 const rules = Object.fromEntries(fileNames.map(name => [name, readRules(files[name])]));
 const cache = new Map();
 function fetchCached(source) {
@@ -202,7 +208,11 @@ if (mode === 'plan') {
     const old = files[file];
     const newline = old.includes('\r\n') ? '\r\n' : '\n';
     const separator = old.endsWith('\n') ? '' : newline;
-    await writeFile(file, old + separator + lines.join(newline) + newline);
+    files[file] = old + separator + lines.join(newline) + newline;
+  }
+  validate({ ...contents, ...files });
+  for (const file of fileNames) {
+    if (contents[file] !== files[file]) await writeFile(file, files[file]);
   }
   const details = additions.map(item => '+ ' + item.file + ' DOMAIN,' + item.domain + ' — ' + item.source);
   await writeFile(planPath + '.commit', ['Update verified service domains', '', ...details, ''].join('\n'));

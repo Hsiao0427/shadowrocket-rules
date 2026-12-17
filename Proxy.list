@@ -1,0 +1,10 @@
+# schema-version: 1
+# ruleset-id: proxy
+# services: ["Proxy"]
+# scope: Personal proxy overrides.
+# excludes: Secrets, subscription URLs, local-only hosts and private data.
+# managed-rule-types: []
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Manual only. Skip this file when it has no active rules.
+
+# 仅手动维护。当前为空时，生成客户端配置请跳过此清单。

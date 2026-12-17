@@ -1,0 +1,19 @@
+# schema-version: 1
+# ruleset-id: openai
+# services: ["ChatGPT","OpenAI API","Codex"]
+# scope: Core OpenAI and ChatGPT endpoints, authentication, content and static assets.
+# excludes: Shared third-party identity providers, verification, analytics and CDNs.
+# managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Prefer verified service-specific domains. Keep existing rules when evidence is inconclusive. Preserve non-domain rules.
+# source: https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps
+
+# ChatGPT, API and authentication
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+
+# Content and service assets
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN,cdn.openaimerge.com

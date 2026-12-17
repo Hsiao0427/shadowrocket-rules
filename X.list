@@ -1,0 +1,26 @@
+# schema-version: 1
+# ruleset-id: x
+# services: ["X","Twitter"]
+# scope: X social network, short links, media and related services.
+# excludes: Grok and shared sign-in. Match Grok.list first.
+# managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Prefer verified service-specific domains. Keep existing rules when evidence is inconclusive. Preserve non-domain rules.
+# source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitter/Twitter.list
+# source: https://help.x.com/
+
+# X and related media
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,t.co
+DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,twimg.co
+DOMAIN-SUFFIX,twimg.org
+DOMAIN-SUFFIX,tweetdeck.com
+DOMAIN-SUFFIX,twittercommunity.com
+DOMAIN-SUFFIX,twitteroauth.com
+DOMAIN-SUFFIX,twitpic.com
+DOMAIN-SUFFIX,twttr.com
+DOMAIN-SUFFIX,twvid.com
+DOMAIN-SUFFIX,pscp.tv
+DOMAIN-SUFFIX,periscope.tv

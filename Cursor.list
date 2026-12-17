@@ -1,0 +1,22 @@
+# schema-version: 1
+# ruleset-id: cursor
+# services: ["Cursor"]
+# scope: Cursor editor, API, cloud agents, downloads and dedicated storage hosts.
+# excludes: Unrelated services on AWS or Azure and shared sign-in.
+# managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Prefer verified service-specific domains. Keep existing rules when evidence is inconclusive. Preserve non-domain rules.
+# source: https://docs.grok.com/build/agents-window/help/troubleshooting/network
+# source: https://cursor.com/docs
+
+# Cursor
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursorvm.com
+DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
+DOMAIN,agent-stores.s3.amazonaws.com
+DOMAIN,cursor.blob.core.windows.net
+DOMAIN,cloud-agent-artifacts.s3.us-east-1.amazonaws.com

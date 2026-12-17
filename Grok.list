@@ -1,0 +1,25 @@
+# schema-version: 1
+# ruleset-id: grok
+# services: ["Grok","xAI","Grokipedia"]
+# scope: Grok chat, API, assets, shared sign-in and the Grok host under x.com.
+# excludes: General X media, Cursor, aerospace, Starlink and Tesla.
+# managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Prefer verified service-specific domains. Keep existing rules when evidence is inconclusive. Preserve non-domain rules.
+# source: https://docs.grok.com/x-subscription/sign-in-domains
+# source: https://docs.grok.com/grok/overview
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/xai
+
+# Grok and shared sign-in
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,grokusercontent.com
+DOMAIN-SUFFIX,x.ai
+DOMAIN-SUFFIX,spacexsi.com
+DOMAIN,accounts.spacex.ai
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,grok.me
+DOMAIN-SUFFIX,pages.grok.bot
+DOMAIN-SUFFIX,grokbot.com
+
+# Match before X.list
+DOMAIN,grok.x.com

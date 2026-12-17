@@ -1,0 +1,31 @@
+# schema-version: 1
+# ruleset-id: muse
+# services: ["Muse","Meta AI","Llama","Vibes"]
+# scope: AI services, AI content and Secure VM, including dedicated hosts under meta.com.
+# excludes: Meta social, common account services, Quest and shared infrastructure.
+# managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
+# format: Shadowrocket RULE-SET / Mihomo classical text
+# update-policy: Prefer verified service-specific domains. Keep existing rules when evidence is inconclusive. Preserve non-domain rules.
+# source: https://dev.meta.ai/
+# source: https://muse.ai/
+# source: https://muse.ai/privacy
+# source: https://muse.ai/terms
+# source: https://muse.ai/security-and-privacy
+# source: https://ai.meta.com/muse/download/
+# source: https://about.fb.com/news/2026/09/introducing-muse-small-business/
+# source: https://github.com/v2fly/domain-list-community/blob/master/data/meta-ai
+
+# Meta AI and Llama (meta.ai also covers the Muse entry host agent.meta.ai)
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,llama.com
+DOMAIN-SUFFIX,vibes.ai
+
+# Muse web app, API and Secure VM
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,metaaivm.com
+
+# Match before Meta.list
+DOMAIN,ai.meta.com
+DOMAIN,aidemos.meta.com

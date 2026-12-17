@@ -5,7 +5,7 @@
 # excludes: Third-party game servers, peer-to-peer player addresses, shared CDN parent domains, and unrelated Sony products.
 # managed-rule-types: ["DOMAIN","DOMAIN-SUFFIX"]
 # format: Shadowrocket RULE-SET / Mihomo classical text
-# update-policy: Review daily using the sources below. Prefer first-party evidence. Keep verified rules when evidence is inconclusive. Preserve order and non-domain rules. Commit only when domain rules change.
+# update-policy: Prefer verified service-specific domains. Keep existing rules when evidence is inconclusive. Preserve non-domain rules.
 # source: https://www.playstation.com/en-us/support/
 # source: https://www.playstation.com/en-us/support/hardware/ps5/system-software/
 # source: https://status.playstation.com/
