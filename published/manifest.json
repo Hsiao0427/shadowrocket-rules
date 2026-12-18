@@ -65,8 +65,8 @@
       "sha256": "43280b27ec57d910f35258f95b54e510968b17a9fd3de0d40581eb594f8e5a24"
     },
     "public/apple": {
-      "count": 1671,
-      "sha256": "47cf57e10e179f59ba3a84845ab86a3b1b839b213865f8e6f153cddb87fd5efe"
+      "count": 1673,
+      "sha256": "330478db1095a02ccfec8746ad188524a9098dc7b6afafe7af764406c2957737"
     },
     "public/cursor": {
       "count": 5,
@@ -74,7 +74,7 @@
     },
     "public/disney": {
       "count": 224,
-      "sha256": "76460717d94781bb508a203ecdf6b751f8b2d7989a410d1d7ba798e34e1c5534"
+      "sha256": "72e58dd74d868713b26f484945b61f7547618011997bac0da6a9f3f712ccb4a9"
     },
     "public/ea": {
       "count": 165,
@@ -85,8 +85,8 @@
       "sha256": "a729388408a1628d7ddf53e025f22c6ecfc41bad36fc94e8d7175b188d9386a3"
     },
     "public/gfw": {
-      "count": 4489,
-      "sha256": "57841840654e3f2dc94f647005cfcbe485bbf214026d27ef6bb26e72d4414feb"
+      "count": 4490,
+      "sha256": "d79bb54e44ceefdbe85ff20d3dc9e06cebce5d5b1ae386f6f852d3314ed789a8"
     },
     "public/github": {
       "count": 66,
@@ -98,7 +98,7 @@
     },
     "public/google": {
       "count": 1088,
-      "sha256": "9074bc64028b187ab10ec825f81b337d1467d26e14921249dcbe5b7dff114a24"
+      "sha256": "e0a4c3af7d91e418130a99eb077be52725a2e2669ef38b6acfd6c93bbcfa2475"
     },
     "public/google-gemini": {
       "count": 58,
@@ -110,7 +110,7 @@
     },
     "public/meta": {
       "count": 557,
-      "sha256": "8ad300d2b2e3ecf324a5c55a0477c5cf15ea383288bd1d42de42ce255c951998"
+      "sha256": "c4af479639ca5c15ccf218f2735ff5438633c482ebbfdd041c36d69fba42c98f"
     },
     "public/meta-ai": {
       "count": 8,
@@ -118,7 +118,7 @@
     },
     "public/microsoft": {
       "count": 758,
-      "sha256": "9742eae5b25618b52cbc2a00403b7c00014ff9b925d3b7cade4a342feac5af0b"
+      "sha256": "f12b5342fc03cda0e5c75077e7997f1e8cd26fed57c9e87b9300919f922e3d36"
     },
     "public/netflix": {
       "count": 24,
@@ -162,7 +162,7 @@
     },
     "public/xbox": {
       "count": 42,
-      "sha256": "757eaac4aeb9e560398c18563b394424033aeba5269c728d6a7cbf62439ad083"
+      "sha256": "23be591c5672bd6a16be2a6ef13def78085bc6c2da78ec791e9e05e68bfca245"
     },
     "public/youtube": {
       "count": 179,
@@ -172,12 +172,12 @@
   "format": 1,
   "sources": {
     "Loyalsoldier/clash-rules": {
-      "commit": "e249809d45dc9e7da444114422b8a4773e72ac69",
-      "date": "2026-12-16T22:34:45Z"
+      "commit": "d8056ffa75ed7a065ac3c0804e5456af3f5d54ee",
+      "date": "2026-12-17T22:34:37Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "76807ccacb0c5fa7fbaabd3653bd1b1071c7dc08",
-      "date": "2026-12-17T02:40:51Z"
+      "commit": "1774f54180c7c9a84f8002a3de1fafa7c120b2c6",
+      "date": "2026-12-18T01:40:32Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
       "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
