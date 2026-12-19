@@ -66,7 +66,7 @@
     },
     "public/apple": {
       "count": 1673,
-      "sha256": "330478db1095a02ccfec8746ad188524a9098dc7b6afafe7af764406c2957737"
+      "sha256": "2becad05e5908f438d7e6f6bb3dbc57d15f41037e1f9c20e1e613fd224a480f7"
     },
     "public/cursor": {
       "count": 5,
@@ -74,7 +74,7 @@
     },
     "public/disney": {
       "count": 224,
-      "sha256": "72e58dd74d868713b26f484945b61f7547618011997bac0da6a9f3f712ccb4a9"
+      "sha256": "cf408eab2710fc6445af2aec2c32d1bd4369633df979cbd60e29b9c33fed5dce"
     },
     "public/ea": {
       "count": 165,
@@ -85,8 +85,8 @@
       "sha256": "a729388408a1628d7ddf53e025f22c6ecfc41bad36fc94e8d7175b188d9386a3"
     },
     "public/gfw": {
-      "count": 4490,
-      "sha256": "d79bb54e44ceefdbe85ff20d3dc9e06cebce5d5b1ae386f6f852d3314ed789a8"
+      "count": 4493,
+      "sha256": "8dea75a6c98951cc3884143df7436b92556d00715ed79cd77464b8efac339439"
     },
     "public/github": {
       "count": 66,
@@ -98,7 +98,7 @@
     },
     "public/google": {
       "count": 1088,
-      "sha256": "e0a4c3af7d91e418130a99eb077be52725a2e2669ef38b6acfd6c93bbcfa2475"
+      "sha256": "e025ac0d9f7a231d2d1dc2b0989100812310d6190588be3d66dc97173935247d"
     },
     "public/google-gemini": {
       "count": 58,
@@ -110,7 +110,7 @@
     },
     "public/meta": {
       "count": 557,
-      "sha256": "c4af479639ca5c15ccf218f2735ff5438633c482ebbfdd041c36d69fba42c98f"
+      "sha256": "e87c2927917961cc3324a84b420f401a2f50189688953dbb2a7fc03845f5d0d6"
     },
     "public/meta-ai": {
       "count": 8,
@@ -118,7 +118,7 @@
     },
     "public/microsoft": {
       "count": 758,
-      "sha256": "f12b5342fc03cda0e5c75077e7997f1e8cd26fed57c9e87b9300919f922e3d36"
+      "sha256": "6d74bbc8ec3d2a4b72615f676379128e252fab23f495d0cfff53889654635698"
     },
     "public/netflix": {
       "count": 24,
@@ -172,12 +172,12 @@
   "format": 1,
   "sources": {
     "Loyalsoldier/clash-rules": {
-      "commit": "d8056ffa75ed7a065ac3c0804e5456af3f5d54ee",
-      "date": "2026-12-17T22:34:37Z"
+      "commit": "987600f0d695e8f1ae6bf017f67280a20e778c63",
+      "date": "2026-12-18T22:34:37Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "1774f54180c7c9a84f8002a3de1fafa7c120b2c6",
-      "date": "2026-12-18T01:40:32Z"
+      "commit": "65cb85b26572d5d803a17fb86fae9a17c3fa2c92",
+      "date": "2026-12-19T01:30:57Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
       "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
